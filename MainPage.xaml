@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Fitatu.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+        <Image
+                Source="ikona.png"
+                HeightRequest="185"
+                Aspect="AspectFit"
+                SemanticProperties.Description="dot net bot in a hovercraft number nine" />
+
+        <Label
+                Text="Fitatu"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+        <Grid ColumnSpacing="10" RowSpacing="10" Padding="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <VerticalStackLayout  Grid.Row="0">
+                    <HorizontalStackLayout>
+                        <Label Margin="10, 0, 10, 0" Text="Sniadanie"/>
+                        <Frame Margin="5, 0, 0, 0" MaximumWidthRequest="100" Padding="10" BorderColor="Transparent" CornerRadius="8">
+                            <Label TextColor="Black" x:Name="labelSniadanie" Text=""/>
+                        </Frame>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout>
+                        <Picker Title="Wybierz produkt" ItemDisplayBinding="{Binding Nazwa}" x:Name="PickerSniadanie">
+
+                        </Picker>
+                    <Entry x:Name="sniadanieIlosc" Margin="10, 0, 10, 0" WidthRequest="100" Placeholder="gram"/>
+                    <Button Text="Zapisz" Clicked="Button_Sniadanie_Clicked" Margin="10, 0, 0, 0"></Button>
+                </HorizontalStackLayout>
+                <CollectionView x:Name="kolekcjaSniadanie" HeightRequest="100">
+
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="5"
+                   Padding="10"
+                   CornerRadius="8"
+                                   BackgroundColor="Black"
+                   BorderColor="LightGray">
+                                    <HorizontalStackLayout>
+                                        <Label Margin="10, 0, 10, 0" Text="{Binding Nazwa}"
+                                        FontSize="14" />
+                                        <Label Margin="10, 0, 0, 0" FontSize="14" Text="{Binding Ilosc}"/>
+                                        <Label Text="g" Margin="0, 0, 10, 0" FontSize="14"/>
+                                        <Label Margin="10, 0, 10, 0" FontSize="14" Text="{Binding ZjedzoneKalorie}"/>
+                                        <Label FontSize="14" Text="kcal"/>
+                                    </HorizontalStackLayout>
+
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Row="1">
+                    <HorizontalStackLayout>
+                        <Label Margin="10, 0, 10, 0" Text="Obiad"/>
+                        <Frame Margin="5, 0, 0, 0" MaximumWidthRequest="100" Padding="10" BorderColor="Transparent" CornerRadius="8">
+                            <Label x:Name="labelObiad" TextColor="Black" Text=""/>
+                        </Frame>
+                    </HorizontalStackLayout>
+                <HorizontalStackLayout>
+                        <Picker Title="Wybierz produkt" ItemDisplayBinding="{Binding Nazwa}" x:Name="PickerObiad">
+
+
+                    </Picker>
+                    <Entry x:Name="obiadIlosc" Margin="10, 0, 10, 0" WidthRequest="100"  Placeholder="gram"/>
+                    <Button Text="Zapisz" Clicked="Button_Obiad_Clicked" Margin="10, 0, 0, 0"></Button>
+                </HorizontalStackLayout>
+                <CollectionView x:Name="kolekcjaObiad" HeightRequest="100">
+
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="5"
+                   Padding="10"
+                   CornerRadius="8"
+                                   BackgroundColor="Black"
+                   BorderColor="LightGray">
+
+                                    <HorizontalStackLayout>
+                                        <Label Margin="10, 0, 10, 0" Text="{Binding Nazwa}"
+                                        FontSize="14" />
+                                        <Label Margin="10, 0, 0, 0" FontSize="14" Text="{Binding Ilosc}"/>
+                                        <Label Text="g" Margin="0, 0, 10, 0" FontSize="14"/>
+                                        <Label Margin="10, 0, 10, 0" FontSize="14" Text="{Binding ZjedzoneKalorie}"/>
+                                        <Label FontSize="14" Text="kcal"/>
+                                    </HorizontalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Row="2">
+                    <HorizontalStackLayout>
+                        <Label Margin="10, 0, 10, 0" Text="Kolacja"/>
+                        <Frame Margin="5, 0, 0, 0" MaximumWidthRequest="100" Padding="10" BorderColor="Transparent" CornerRadius="8">
+                            <Label x:Name="labelKolacja" TextColor="Black" Text=""/>
+                        </Frame>
+                    </HorizontalStackLayout>
+                <HorizontalStackLayout>
+                        <Picker Title="Wybierz produkt" ItemDisplayBinding="{Binding Nazwa}" x:Name="PickerKolacja">
+
+
+                    </Picker>
+                    <Entry x:Name="kolacjaIlosc" Margin="10, 0, 10, 0" WidthRequest="100" Placeholder="gram"/>
+                    <Button Text="Zapisz" Clicked="Button_Kolacja_Clicked" Margin="10, 0, 0, 0"></Button>
+                </HorizontalStackLayout>
+                <CollectionView x:Name="kolekcjaKolacja" HeightRequest="100">
+
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="5"
+                   Padding="10"
+                   CornerRadius="8"
+                                   BackgroundColor="Black"
+                   BorderColor="LightGray">
+
+                                    <HorizontalStackLayout>
+                                        <Label Margin="10, 0, 10, 0" Text="{Binding Nazwa}"
+                                        FontSize="14" />
+                                        <Label Margin="10, 0, 0, 0" FontSize="14" Text="{Binding Ilosc}"/>
+                                        <Label Text="g" Margin="0, 0, 10, 0" FontSize="14"/>
+                                        <Label Margin="10, 0, 10, 0" FontSize="14" Text="{Binding ZjedzoneKalorie}"/>
+                                        <Label FontSize="14" Text="kcal"/>
+                                    </HorizontalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+        </Grid>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+
+</ContentPage>
